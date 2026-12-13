@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2457c5">
+<title>DocSpace — Online Document Editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">D</span><div><b>DocSpace</b><small>Document Editor</small></div></div>
+  <div class="top-actions">
+    <span id="saveStatus" class="save-status">সেভ করা হয়নি</span>
+    <button id="saveBtn" class="btn light">Save</button>
+    <button id="pdfBtn" class="btn primary">Export PDF</button>
+  </div>
+</header>
+
+<main id="homeView" class="home-view">
+  <section class="welcome">
+    <div>
+      <p class="eyebrow">YOUR PERSONAL DOCUMENT WORKSPACE</p>
+      <h1>লিখুন, সেভ করুন,<br><span>PDF বানান।</span></h1>
+      <p class="welcome-text">এক জায়গায় আপনার সব ডকুমেন্ট তৈরি ও সংরক্ষণ করুন। পরে আবার খুলে সম্পাদনা করতে পারবেন।</p>
+      <button id="newDocBtn" class="btn primary big">＋ নতুন ডকুমেন্ট</button>
+    </div>
+    <div class="hero-paper"><div class="paper-lines"></div><div class="paper-title">My document</div><div class="paper-line"></div><div class="paper-line short"></div><div class="paper-line"></div><div class="paper-line medium"></div></div>
+  </section>
+  <section class="docs-section">
+    <div class="section-heading"><div><h2>আমার ডকুমেন্ট</h2><p>এই ব্রাউজারে সেভ করা ডকুমেন্ট</p></div><input id="searchDocs" class="search" placeholder="ডকুমেন্ট খুঁজুন…"></div>
+    <div id="docsGrid" class="docs-grid"></div>
+    <div id="emptyState" class="empty-state"><div class="empty-icon">▤</div><h3>এখনো কোনো ডকুমেন্ট নেই</h3><p>নতুন ডকুমেন্ট তৈরি করে লেখা শুরু করুন।</p></div>
+  </section>
+  <p class="local-note">🔒 ডকুমেন্ট এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকে। অন্য ডিভাইসে নিতে Export Backup ব্যবহার করুন।</p>
+</main>
+
+<main id="editorView" class="editor-view hidden">
+  <div class="editor-heading">
+    <button id="backBtn" class="icon-btn" title="Back">←</button>
+    <input id="docTitle" class="title-input" value="Untitled document" aria-label="Document title">
+    <span id="editorSaveStatus" class="save-status">সেভ হচ্ছে…</span>
+    <button id="backupBtn" class="btn light">Backup</button>
+  </div>
+  <nav class="toolbar" aria-label="Formatting toolbar">
+    <button data-cmd="undo" title="Undo">↶</button><button data-cmd="redo" title="Redo">↷</button>
+    <span class="divider"></span>
+    <select id="blockFormat" title="Paragraph style"><option value="p">Normal</option><option value="h1">Heading 1</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option><option value="blockquote">Quote</option></select>
+    <select id="fontSize" title="Font size"><option value="12px">12</option><option value="14px" selected>14</option><option value="16px">16</option><option value="18px">18</option><option value="20px">20</option><option value="24px">24</option><option value="28px">28</option><option value="32px">32</option><option value="36px">36</option></select>
+    <span class="divider"></span>
+    <button data-cmd="bold" title="Bold"><b>B</b></button><button data-cmd="italic" title="Italic"><i>I</i></button><button data-cmd="underline" title="Underline"><u>U</u></button><button data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+    <span class="divider"></span>
+    <button data-cmd="justifyLeft" title="Align left">☰</button><button data-cmd="justifyCenter" title="Center">≡</button><button data-cmd="justifyRight" title="Align right">☷</button>
+    <button data-cmd="insertUnorderedList" title="Bulleted list">• List</button><button data-cmd="insertOrderedList" title="Numbered list">1. List</button>
+    <span class="divider"></span>
+    <button id="linkBtn" title="Insert link">🔗</button><button id="imageBtn" title="Insert image">▧</button><button id="tableBtn" title="Insert table">▦ Table</button>
+    <input id="imageInput" type="file" accept="image/*" hidden>
+  </nav>
+  <div class="page-tools">
+    <button id="addPageBtn" class="btn light">＋ Add new A4 page</button>
+    <button id="removePageBtn" class="btn light">− Remove last page</button>
+    <span class="page-hint">প্রতিটি সাদা পৃষ্ঠা A4 সাইজের। পৃষ্ঠা বদলাতে নিচে স্ক্রল করুন।</span>
+  </div>
+  <section id="pages" class="pages" aria-label="Document pages"></section>
+  <footer class="editor-footer"><span id="pageCount">1 page</span><span>Autosave is on · A4 document</span></footer>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
